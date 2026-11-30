@@ -1,4 +1,18 @@
 import { ATELIER_CONFIG, FOOTER_DATA } from "@/data/atelier";
+import { InstagramIcon, LinkedInIcon } from "@/components/ui/Icons";
+
+const SOCIAL_LINKS = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/aadi-sustainability-solutions-pvt-ltd/",
+    icon: "linkedin" as const,
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/aadi_sspl?hvrq=N2UzMmJucWt0dW1o",
+    icon: "instagram" as const,
+  },
+];
 
 export function Footer() {
   return (
@@ -50,13 +64,34 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap items-center gap-4">
             <a
               href={`mailto:${ATELIER_CONFIG.email}`}
               className="text-[10px] leading-[14px] font-semibold uppercase tracking-widest text-on-surface underline underline-offset-4 decoration-outline-variant hover:decoration-primary transition-all font-mono"
             >
               {ATELIER_CONFIG.email}
             </a>
+
+            <div className="flex items-center gap-2">
+              {SOCIAL_LINKS.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`AADI on ${item.label}`}
+                  title={item.label}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant/60 bg-surface text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors text-[11px] font-medium"
+                >
+                  {item.icon === "linkedin" ? (
+                    <LinkedInIcon className="w-3.5 h-3.5" />
+                  ) : (
+                    <InstagramIcon className="w-3.5 h-3.5" />
+                  )}
+                  <span>{item.label}</span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
