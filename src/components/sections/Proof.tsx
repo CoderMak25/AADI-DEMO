@@ -131,30 +131,32 @@ export function Proof() {
                 </div>
               </div>
 
-              <div style={{ borderTop: "1px solid var(--line-light)" }}>
-                {PROOF_DATA.passport.data.map((row) => (
-                  <div
-                    key={row.label}
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      padding: "16px 0",
-                      borderBottom: "1px solid var(--line-light)",
-                    }}
-                  >
-                    <span style={{ fontSize: "0.94rem", color: "rgba(251, 250, 246, 0.72)" }}>
-                      {row.label}
-                    </span>
-                    <span
-                      className="kicker"
-                      style={{ color: "var(--acid)", fontSize: "0.78rem" }}
+              <ScrollReveal stagger>
+                <div style={{ borderTop: "1px solid var(--line-light)" }}>
+                  {PROOF_DATA.passport.data.map((row) => (
+                    <div
+                      key={row.label}
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        padding: "16px 0",
+                        borderBottom: "1px solid var(--line-light)",
+                      }}
                     >
-                      {row.value}
-                    </span>
-                  </div>
-                ))}
-              </div>
+                      <span style={{ fontSize: "0.94rem", color: "rgba(251, 250, 246, 0.72)" }}>
+                        {row.label}
+                      </span>
+                      <span
+                        className="kicker"
+                        style={{ color: "var(--acid)", fontSize: "0.78rem" }}
+                      >
+                        {row.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </ScrollReveal>
             </div>
           </ScrollReveal>
         </div>

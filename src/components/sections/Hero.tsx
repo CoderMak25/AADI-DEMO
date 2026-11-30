@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { HERO_DATA } from "@/data/site";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
+import { HeroParallax } from "@/components/animations/HeroParallax";
 
 export function Hero() {
   return (
@@ -10,8 +11,8 @@ export function Hero() {
       style={{
         position: "relative",
         minHeight: "100svh",
-        background: "var(--obsidian)",
-        color: "var(--paper)",
+        background: "#fbfaf6",
+        color: "var(--ink)",
         paddingTop: "clamp(112px, 14vw, 152px)",
         paddingBottom: "48px",
         display: "flex",
@@ -31,7 +32,7 @@ export function Hero() {
           height: "680px",
           borderRadius: "50%",
           background:
-            "radial-gradient(circle, rgba(14,60,114,0.42) 0%, rgba(11,25,39,0) 70%)",
+            "radial-gradient(circle, rgba(14,60,114,0.06) 0%, rgba(251,250,246,0) 70%)",
           pointerEvents: "none",
         }}
       />
@@ -49,7 +50,7 @@ export function Hero() {
           {/* Left editorial column */}
           <div>
             <ScrollReveal>
-              <p className="kicker" style={{ color: "var(--acid)", marginBottom: "22px" }}>
+              <p className="kicker" style={{ color: "#3a7d26", marginBottom: "22px" }}>
                 {HERO_DATA.kicker}
               </p>
             </ScrollReveal>
@@ -65,7 +66,7 @@ export function Hero() {
                 <span style={{ display: "block" }}>{HERO_DATA.titleStart}</span>
               </ScrollReveal>
               <ScrollReveal delay={140}>
-                <span style={{ display: "block", color: "var(--acid)" }}>
+                <span style={{ display: "block", color: "#3a7d26" }}>
                   {HERO_DATA.titleAccent}
                 </span>
               </ScrollReveal>
@@ -79,7 +80,7 @@ export function Hero() {
                 style={{
                   fontSize: "clamp(1rem, 1.35vw, 1.18rem)",
                   lineHeight: 1.65,
-                  color: "rgba(251, 250, 246, 0.74)",
+                  color: "rgba(8, 26, 46, 0.72)",
                   maxWidth: "540px",
                   marginBottom: "34px",
                 }}
@@ -95,7 +96,7 @@ export function Hero() {
                 </a>
                 <a
                   href={HERO_DATA.secondaryCta.href}
-                  className="pill-btn pill-btn--outline-light"
+                  className="pill-btn pill-btn--outline-dark"
                 >
                   {HERO_DATA.secondaryCta.label}
                 </a>
@@ -113,17 +114,19 @@ export function Hero() {
                   aspectRatio: "4 / 4.4",
                   borderRadius: "12px",
                   overflow: "hidden",
-                  border: "1px solid rgba(251, 250, 246, 0.14)",
+                  border: "1px solid var(--line)",
                 }}
               >
-                <Image
-                  src={HERO_DATA.mainImage.src}
-                  alt={HERO_DATA.mainImage.alt}
-                  fill
-                  priority
-                  sizes="(max-width: 960px) 100vw, 45vw"
-                  style={{ objectFit: "cover" }}
-                />
+                <HeroParallax>
+                  <Image
+                    src={HERO_DATA.mainImage.src}
+                    alt={HERO_DATA.mainImage.alt}
+                    fill
+                    priority
+                    sizes="(max-width: 960px) 100vw, 45vw"
+                    style={{ objectFit: "cover" }}
+                  />
+                </HeroParallax>
                 <div
                   style={{
                     position: "absolute",
@@ -193,7 +196,7 @@ export function Hero() {
           <div
             style={{
               marginTop: "clamp(52px, 7vw, 88px)",
-              borderTop: "1px solid var(--line-light)",
+              borderTop: "1px solid var(--line)",
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
               gap: "24px",
@@ -206,7 +209,7 @@ export function Hero() {
                   className="display-md"
                   style={{
                     fontSize: "1.25rem",
-                    color: "var(--acid)",
+                    color: "#3a7d26",
                     margin: "0 0 4px",
                   }}
                 >
@@ -218,7 +221,7 @@ export function Hero() {
                     fontSize: "0.78rem",
                     textTransform: "uppercase",
                     letterSpacing: "0.1em",
-                    color: "rgba(251, 250, 246, 0.6)",
+                    color: "rgba(8, 26, 46, 0.62)",
                   }}
                 >
                   {metric.subtitle}

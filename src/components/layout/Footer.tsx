@@ -1,5 +1,18 @@
 import { FOOTER_DATA, SITE_CONFIG } from "@/data/site";
 
+const SOCIAL_LINKS = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/aadi-sustainability-solutions-pvt-ltd/",
+    icon: "linkedin" as const,
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/aadi_sspl?hvrq=N2UzMmJucWt0dW1o",
+    icon: "instagram" as const,
+  },
+];
+
 export function Footer() {
   return (
     <footer
@@ -110,6 +123,65 @@ export function Footer() {
                   }}
                 >
                   {link.label}
+                </a>
+              ))}
+            </div>
+
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "20px" }}>
+              {SOCIAL_LINKS.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`AADI on ${item.label}`}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    padding: "8px 14px",
+                    borderRadius: "999px",
+                    border: "1px solid rgba(251, 250, 246, 0.22)",
+                    color: "var(--paper)",
+                    fontSize: "0.78rem",
+                    fontWeight: 600,
+                    letterSpacing: "0.04em",
+                    textDecoration: "none",
+                  }}
+                >
+                  {item.icon === "linkedin" ? (
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="15"
+                      height="15"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="3" />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M8 11v5M8 8v.01M12 16v-5m0 2a2.5 2.5 0 0 1 5 0v3"
+                      />
+                    </svg>
+                  ) : (
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="15"
+                      height="15"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                    </svg>
+                  )}
+                  <span>{item.label}</span>
                 </a>
               ))}
             </div>

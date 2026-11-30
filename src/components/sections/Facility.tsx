@@ -2,6 +2,7 @@
 
 import { FACILITY_DATA } from "@/data/site";
 import { ScrollReveal, LineReveal } from "@/components/animations/ScrollReveal";
+import { CountUp } from "@/components/animations/CountUp";
 
 export function Facility() {
   return (
@@ -64,9 +65,10 @@ export function Facility() {
 
         <ScrollReveal stagger>
           <div
+            className="facility-metrics"
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
+              columnGap: "36px",
               borderTop: "1px solid var(--line-light)",
             }}
           >
@@ -74,7 +76,7 @@ export function Facility() {
               <div
                 key={metric.label}
                 style={{
-                  padding: "clamp(26px, 3.5vw, 40px) 24px clamp(26px, 3.5vw, 40px) 0",
+                  padding: "clamp(28px, 3.5vw, 42px) 0",
                   borderBottom: "1px solid var(--line-light)",
                 }}
               >
@@ -86,7 +88,7 @@ export function Facility() {
                     margin: "0 0 10px",
                   }}
                 >
-                  {metric.value}
+                  <CountUp value={metric.value} />
                 </p>
                 <p
                   style={{
@@ -109,10 +111,21 @@ export function Facility() {
         .facility-heading {
           font-size: clamp(2rem, 4.6vw, 3.85rem);
         }
+        .facility-metrics {
+          grid-template-columns: 1fr;
+        }
+        @media (min-width: 600px) {
+          .facility-metrics {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
         @media (min-width: 920px) {
           .facility-top {
             grid-template-columns: 1.1fr 0.9fr !important;
             gap: 64px !important;
+          }
+          .facility-metrics {
+            grid-template-columns: repeat(3, 1fr);
           }
         }
       `}</style>

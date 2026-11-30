@@ -20,20 +20,34 @@ export function Navbar() {
         position: "fixed",
         inset: "0 0 auto 0",
         zIndex: 60,
-        padding: scrolled ? "14px 0" : "22px 0",
-        background: scrolled ? "rgba(8, 26, 46, 0.92)" : "transparent",
-        backdropFilter: scrolled ? "blur(14px)" : "none",
-        borderBottom: scrolled ? "1px solid rgba(251, 250, 246, 0.08)" : "none",
-        transition: "all 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
+        padding: scrolled ? "12px clamp(12px, 3vw, 28px)" : "22px 0",
+        pointerEvents: "none",
+        transition: "padding 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
       }}
     >
       <div
-        className="container-site"
+        className={scrolled ? "" : "container-site"}
         style={{
+          pointerEvents: "auto",
+          width: scrolled ? "min(1180px, 100%)" : undefined,
+          marginLeft: "auto",
+          marginRight: "auto",
+          padding: scrolled ? "8px 10px 8px 20px" : undefined,
+          borderRadius: scrolled ? "9999px" : "0px",
+          background: scrolled ? "rgba(255, 255, 255, 0.78)" : "transparent",
+          backdropFilter: scrolled ? "blur(18px) saturate(160%)" : "none",
+          WebkitBackdropFilter: scrolled ? "blur(18px) saturate(160%)" : "none",
+          border: scrolled
+            ? "1px solid rgba(8, 26, 46, 0.12)"
+            : "1px solid transparent",
+          boxShadow: scrolled
+            ? "0 14px 36px -10px rgba(8, 26, 46, 0.16)"
+            : "none",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           gap: "24px",
+          transition: "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
         }}
       >
         <a
@@ -43,20 +57,22 @@ export function Navbar() {
             alignItems: "center",
             gap: "12px",
             textDecoration: "none",
-            color: "var(--paper)",
+            color: "var(--ink)",
+            transition: "color 0.3s ease",
           }}
         >
           <span
             style={{
               width: "36px",
               height: "36px",
-              border: "1.5px solid rgba(251, 250, 246, 0.7)",
+              border: "1.5px solid rgba(8, 26, 46, 0.75)",
               borderRadius: "4px",
               display: "grid",
               placeItems: "center",
               fontFamily: "var(--font-display)",
               fontWeight: 700,
               fontSize: "0.9rem",
+              transition: "border-color 0.3s ease",
             }}
           >
             A
@@ -80,8 +96,9 @@ export function Navbar() {
                 fontSize: "0.52rem",
                 fontWeight: 600,
                 letterSpacing: "0.2em",
-                color: "var(--acid)",
+                color: "#3a7d26",
                 marginTop: "2px",
+                transition: "color 0.3s ease",
               }}
             >
               {SITE_CONFIG.subtitle}
@@ -99,13 +116,13 @@ export function Navbar() {
                 fontWeight: 600,
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",
-                color: "rgba(251, 250, 246, 0.76)",
+                color: "rgba(8, 26, 46, 0.78)",
                 textDecoration: "none",
                 transition: "color 0.25s ease",
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "var(--acid)")}
+              onMouseEnter={(e) => (e.currentTarget.style.color = "var(--ink)")}
               onMouseLeave={(e) =>
-                (e.currentTarget.style.color = "rgba(251, 250, 246, 0.76)")
+                (e.currentTarget.style.color = "rgba(8, 26, 46, 0.78)")
               }
             >
               {link.label}
@@ -128,15 +145,16 @@ export function Navbar() {
           style={{
             display: "none",
             background: "transparent",
-            border: "1px solid rgba(251, 250, 246, 0.28)",
+            border: "1px solid rgba(8, 26, 46, 0.25)",
             borderRadius: "999px",
             padding: "8px 14px",
-            color: "var(--paper)",
+            color: "var(--ink)",
             fontSize: "0.75rem",
             fontWeight: 700,
             letterSpacing: "0.08em",
             textTransform: "uppercase",
             cursor: "pointer",
+            transition: "color 0.3s ease, border-color 0.3s ease",
           }}
         >
           {open ? "Close" : "Menu"}
@@ -146,14 +164,23 @@ export function Navbar() {
       {open && (
         <div
           style={{
-            position: "absolute",
-            top: "100%",
-            left: 0,
-            right: 0,
-            background: "rgba(8, 26, 46, 0.98)",
-            backdropFilter: "blur(16px)",
+            pointerEvents: "auto",
+            width: scrolled ? "min(1180px, 100%)" : "100%",
+            margin: scrolled ? "10px auto 0" : "12px 0 0",
+            background: "rgba(255, 255, 255, 0.9)",
+            backdropFilter: "blur(18px)",
+            WebkitBackdropFilter: "blur(18px)",
             padding: "28px 24px 36px",
-            borderBottom: "1px solid rgba(251, 250, 246, 0.1)",
+            borderRadius: scrolled ? "24px" : "0px",
+            border: scrolled
+              ? "1px solid rgba(8, 26, 46, 0.12)"
+              : "none",
+            borderBottom: scrolled
+              ? "1px solid rgba(8, 26, 46, 0.12)"
+              : "1px solid rgba(8, 26, 46, 0.1)",
+            boxShadow: scrolled
+              ? "0 20px 48px -12px rgba(8, 26, 46, 0.18)"
+              : "0 12px 32px -10px rgba(8, 26, 46, 0.1)",
           }}
         >
           <div className="container-site" style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
@@ -165,7 +192,7 @@ export function Navbar() {
                 className="display-md"
                 style={{
                   fontSize: "1.4rem",
-                  color: "var(--paper)",
+                  color: "var(--ink)",
                   textDecoration: "none",
                 }}
               >
